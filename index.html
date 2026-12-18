@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Nossa História</title>
+<meta name="claude:search" content="Nossa História é um livro digital de memórias para um casal. Tem tela inicial romântica, linha do tempo com datas, galeria de até 25 fotos e vídeos com descrições, e cartas de amor editáveis. Visual em azul-claro e branco com brilhos suaves, feito para celular Android.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E8F3FF">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nunito+Sans:wght@400;600&display=swap">
+<style>
+:root{--bg1:#F4FAFF;--bg2:#D6E9FB;--card:#ffffffd9;--ink:#1D3557;--soft:#5B7A9D;--blue:#5B9BD5;--glow:#9CCBF2;--line:#C8DDF2;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#0F1E33;--bg2:#1B3454;--card:#1a2f4ccc;--ink:#E8F2FF;--soft:#9DB8D8;--blue:#7FB6EA;--glow:#4E86BD;--line:#2D4C73}}
+:root[data-theme="dark"]{--bg1:#0F1E33;--bg2:#1B3454;--card:#1a2f4ccc;--ink:#E8F2FF;--soft:#9DB8D8;--blue:#7FB6EA;--glow:#4E86BD;--line:#2D4C73}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.6 "Nunito Sans",system-ui,sans-serif;background:radial-gradient(120% 80% at 50% 0%,var(--bg1),var(--bg2));background-attachment:fixed}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;margin:0;line-height:1.15}
+button{font:inherit;color:inherit;cursor:pointer}
+.sp{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.sp i{position:absolute;bottom:-12px;width:6px;height:6px;border-radius:50%;background:var(--glow);box-shadow:0 0 10px 3px var(--glow);opacity:0;animation:up linear infinite}
+@keyframes up{0%{opacity:0;transform:translateY(0)}15%{opacity:.8}100%{opacity:0;transform:translateY(-105vh)}}
+@media (prefers-reduced-motion:reduce){.sp i{animation:none}*{transition:none!important}}
+#splash{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 26px}
+#splash.hide{display:none}
+.frame{width:132px;height:132px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 6px var(--line),0 10px 40px var(--glow);background:linear-gradient(135deg,#fff,var(--bg2)) center/cover;display:grid;place-items:center;font-size:44px;margin-bottom:26px;cursor:pointer;color:var(--blue)}
+#splash h1{font-size:clamp(46px,14vw,68px);letter-spacing:.01em}
+#splash p{max-width:32ch;margin:18px auto 30px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:21px;color:var(--soft);line-height:1.45}
+.btn{border:0;border-radius:999px;padding:14px 30px;background:linear-gradient(135deg,var(--blue),#7DB8EE);color:#fff;font-weight:600;box-shadow:0 8px 24px var(--glow)}
+.btn.ghost{background:transparent;color:var(--blue);box-shadow:none;border:1.5px solid var(--line)}
+.btn.sm{padding:9px 18px;font-size:14px}
+.btn.del{color:#C2506B;border-color:#EBC3CD}
+#app{position:relative;z-index:1;display:none;padding:22px 18px 110px;max-width:640px;margin:0 auto}
+#app.on{display:block;animation:fd .5s ease}
+@keyframes fd{from{opacity:0}to{opacity:1}}
+.sec{display:none}.sec.on{display:block}
+.head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:20px;gap:12px}
+.head h2{font-size:34px}.head small{color:var(--soft)}
+.card{background:var(--card);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:0 8px 30px #5b9bd51f;margin-bottom:16px}
+.tl{position:relative;padding-left:26px}
+.tl:before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--glow),var(--line))}
+.ev{position:relative}
+.ev:before{content:"";position:absolute;left:-26px;top:24px;width:16px;height:16px;border-radius:50%;background:var(--bg1);border:3px solid var(--blue)}
+.ev.star:before{background:var(--blue);box-shadow:0 0 14px 4px var(--glow)}
+.ev.star .card{background:linear-gradient(160deg,#fff,#E3F1FF);border-color:var(--glow)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ev.star .card{background:linear-gradient(160deg,#21406a,#1a2f4c)}}
+.date{color:var(--blue);font-weight:600;font-size:14px}
+.ev h3{font-size:26px;margin:4px 0 8px}.ev p,.lt p{margin:0 0 12px;white-space:pre-wrap}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.th{position:relative;aspect-ratio:3/4;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--bg2);padding:0;box-shadow:0 6px 20px #5b9bd52e}
+.th img,.th video{width:100%;height:100%;object-fit:cover;display:block}
+.th span{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;color:#fff;font-size:13px;background:linear-gradient(transparent,#10284acc);text-align:left}
+.th b{position:absolute;top:8px;right:8px;background:#ffffffd9;color:var(--ink);border-radius:999px;padding:1px 9px;font-size:12px}
+.empty{text-align:center;color:var(--soft);padding:36px 12px}
+.lt h3{font-size:28px;margin-bottom:10px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;gap:6px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--card);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+nav button{flex:1;max-width:190px;border:0;background:none;border-radius:16px;padding:9px 4px;font-size:13px;color:var(--soft)}
+nav button.on{background:var(--bg2);color:var(--ink);font-weight:600}
+nav button em{display:block;font-style:normal;font-size:20px}
+.ov{position:fixed;inset:0;z-index:20;background:#0f2038b3;display:none;align-items:flex-end;justify-content:center}
+.ov.on{display:flex}
+.sheet{width:100%;max-width:640px;max-height:92vh;overflow:auto;background:var(--bg1);border-radius:28px 28px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom,0px));animation:sl .3s ease}
+@keyframes sl{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sheet h3{font-size:28px;margin-bottom:14px}
+label{display:block;font-size:14px;color:var(--soft);margin:12px 0 4px}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:11px 13px}
+textarea{resize:vertical}
+.row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.media{width:100%;max-height:52vh;border-radius:18px;object-fit:contain;background:#0f2038;display:block;margin-bottom:12px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:30;background:var(--ink);color:var(--bg1);padding:10px 18px;border-radius:999px;font-size:14px;display:none}
+</style>
+</head>
+<body>
+<div class="sp" id="sp"></div>
+
+<section id="splash">
+  <div class="frame" id="frame" title="Toque para escolher a foto do ícone" role="button" tabindex="0">♡</div>
+  <h1>Nossa História</h1>
+  <p>“Algumas histórias são escritas pelo tempo, outras são construídas por duas pessoas que, mesmo diante das dificuldades, escolhem continuar acreditando no que sentem.”</p>
+  <button class="btn" id="enter">Entrar nas lembranças</button>
+  <input type="file" id="iconIn" accept="image/*" hidden>
+</section>
+
+<main id="app">
+  <section class="sec on" id="s-tl"><div class="head"><h2>Nossa Linha do Tempo</h2><button class="btn sm" id="addEv">Nova data</button></div><div class="tl" id="tl"></div></section>
+  <section class="sec" id="s-gal"><div class="head"><div><h2>Galeria</h2><small id="cnt"></small></div><button class="btn sm" id="addMem">Adicionar</button></div><div class="grid" id="grid"></div><input type="file" id="fileIn" accept="image/*,video/*" multiple hidden></section>
+  <section class="sec" id="s-let"><div class="head"><h2>Cartas para Você</h2></div><div id="letters"></div></section>
+</main>
+
+<nav id="nav" style="display:none">
+  <button data-s="s-tl" class="on"><em>✦</em>Linha do tempo</button>
+  <button data-s="s-gal"><em>❏</em>Galeria</button>
+  <button data-s="s-let"><em>✉</em>Cartas</button>
+</nav>
+<div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script>
+const MAX=25;
+const $=s=>document.querySelector(s);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const fmt=d=>{if(!d)return"";const[a,m,b]=d.split("-");const M=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];return `${b} de ${M[+m-1]} de ${a}`};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",2600)}
+
+/* ---------- Armazenamento local (IndexedDB) ---------- */
+let db;
+const open=()=>new Promise((ok,no)=>{const r=indexedDB.open("nossa-historia",1);
+ r.onupgradeneeded=()=>{r.result.createObjectStore("mem",{keyPath:"id"});r.result.createObjectStore("kv")};
+ r.onsuccess=()=>{db=r.result;ok()};r.onerror=()=>no(r.error)});
+const rq=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const st=(n,w)=>db.transaction(n,w?"readwrite":"readonly").objectStore(n);
+const kvGet=k=>rq(st("kv").get(k)), kvSet=(k,v)=>rq(st("kv",1).put(v,k));
+const memAll=()=>rq(st("mem").getAll()), memPut=m=>rq(st("mem",1).put(m)), memDel=id=>rq(st("mem",1).delete(id));
+
+/* ---------- Conteúdo inicial (só o que foi informado) ---------- */
+const SEED_EV=[
+ {id:"e1",date:"2026-11-05",title:"O começo das nossas conversas",star:1,text:"Foi um dia que parecia igual a tantos outros, mas acabou se tornando uma das datas mais importantes da minha vida. Naquele dia começamos a conversar, e sem perceber, algo novo começava a nascer."},
+ {id:"e2",date:"2026-11-12",title:"Nosso primeiro beijo",star:1,text:"Algumas lembranças ficam guardadas para sempre, e esse momento é uma delas. Foi ali que tudo ficou ainda mais verdadeiro, e eu sei que vou carregar essa lembrança comigo por muito tempo."}];
+const SEED_LT=[
+ {id:"l1",title:"Você é especial",text:"Existem pessoas que chegam e mudam a forma como a gente enxerga os dias. Com você foi assim.\n\nAdmiro a sua beleza, mas admiro ainda mais o seu jeito, a sua personalidade, a forma como você é quem é. Sou muito feliz por ter te conhecido, e agradeço por cada conversa que a gente já teve."},
+ {id:"l2",title:"Mesmo com as dificuldades",text:"Não é sempre fácil, e eu não vou fingir que é. Temos enfrentado dificuldades, e ainda assim eu escolho continuar acreditando no que sentimos.\n\nAcredito que o futuro pode ser gentil com a gente. Cada passo, mesmo pequeno, me faz ter certeza de que vale a pena esperar e seguir juntos."},
+ {id:"l3",title:"O que eu desejo",text:"Tenho a esperança de que o tempo esteja reservando algo bonito para nós.\n\nO que eu quero é construir uma história duradoura ao seu lado, feita de paciência, cuidado e de muitos momentos que a gente possa guardar com carinho. Obrigado por fazer parte dela."}];
+
+/* ---------- Janela de edição ---------- */
+function sheet(title,fields,{extra,del,saveLabel="Salvar"}={}){
+ return new Promise(res=>{
+  const s=$("#sheet");s.replaceChildren(el("h3","",title));
+  if(extra)s.append(extra);
+  const ins={};
+  fields.forEach(f=>{const l=el("label","",f.label);const i=el(f.rows?"textarea":"input");if(f.rows)i.rows=f.rows;else i.type=f.type||"text";i.value=f.value||"";l.after(i);s.append(l,i);ins[f.k]=i});
+  const r=el("div","row"),b=el("button","btn",saveLabel),c=el("button","btn ghost","Cancelar");
+  r.append(b,c);
+  if(del){const d=el("button","btn ghost del","Excluir");d.onclick=()=>{if(confirm("Excluir de forma definitiva?")){close();res({del:1})}};r.append(d)}
+  s.append(r);
+  const close=()=>{$("#ov").classList.remove("on")};
+  b.onclick=()=>{const o={};for(const k in ins)o[k]=ins[k].value.trim();
+   if(fields.some(f=>f.req&&!o[f.k])){toast("Preencha os campos obrigatórios");return}close();res(o)};
+  c.onclick=()=>{close();res(null)};
+  $("#ov").classList.add("on");
+ });
+}
+
+/* ---------- Linha do tempo ---------- */
+let events=[];
+async function renderTl(){
+ const box=$("#tl");box.replaceChildren();
+ [...events].sort((a,b)=>a.date.localeCompare(b.date)).forEach(e=>{
+  const w=el("div","ev"+(e.star?" star":"")),c=el("div","card");
+  c.append(el("div","date",fmt(e.date)),el("h3","",e.title),el("p","",e.text));
+  const b=el("button","btn ghost sm","Editar");b.onclick=()=>editEv(e);c.append(b);w.append(c);box.append(w)});
+}
+async function editEv(e){
+ const n=!e;e=e||{id:uid()};
+ const o=await sheet(n?"Nova data":"Editar data",[{k:"date",label:"Data",type:"date",value:e.date,req:1},{k:"title",label:"Título",value:e.title,req:1},{k:"text",label:"Texto",rows:5,value:e.text}],{del:!n});
+ if(!o)return;
+ if(o.del)events=events.filter(x=>x.id!==e.id);
+ else{Object.assign(e,o);if(n)events.push(e)}
+ await kvSet("events",events);renderTl();
+}
+
+/* ---------- Galeria ---------- */
+let mems=[];const urls={};
+const src=m=>m.url||(m.kind==="image"?m.data:(urls[m.id]||(urls[m.id]=URL.createObjectURL(m.data))));
+async function renderGal(){
+ mems=(await memAll()).sort((a,b)=>a.date.localeCompare(b.date));
+ $("#cnt").textContent=`${mems.length} de ${MAX} arquivos`;
+ const g=$("#grid");g.replaceChildren();
+ if(!mems.length){const e=el("div","empty","Nenhuma lembrança ainda. Toque em Adicionar para escolher fotos e vídeos.");e.style.gridColumn="1/-1";g.append(e)}
+ mems.forEach(m=>{
+  const t=el("button","th");
+  const v=m.kind==="image"?el("img"):el("video");
+  if(m.kind==="image"){v.src=src(m);v.alt=m.desc||"Foto"}else{v.src=src(m)+"#t=0.1";v.preload="metadata";v.muted=true;v.playsInline=true;t.append(el("b","","vídeo"))}
+  t.prepend(v);t.append(el("span","",fmt(m.date)));t.onclick=()=>view(m);g.append(t)});
+}
+function shrink(file){return new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const i=new Image();i.onerror=no;i.onload=()=>{
+ const k=Math.min(1,1600/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",.85))};i.src=r.result};r.readAsDataURL(file)})}
+const preview=(m)=>{const x=m.kind==="image"?el("img","media"):el("video","media");x.src=src(m);if(m.kind==="video"){x.controls=true;x.playsInline=true}else x.alt=m.desc||"Foto";return x};
+async function addFiles(list){
+ let files=[...list];const room=MAX-mems.length;
+ if(room<=0){toast(`A galeria já tem ${MAX} arquivos`);return}
+ if(files.length>room){toast(`Só cabem mais ${room}. Os primeiros serão usados.`);files=files.slice(0,room)}
+ for(const f of files){
+  const kind=f.type.startsWith("video")?"video":"image";
+  if(!kind&&!f.type.startsWith("image"))continue;
+  let m={id:uid(),kind,name:f.name};
+  try{m.data=kind==="image"?await shrink(f):f}catch(e){toast("Não consegui ler "+f.name);continue}
+  const d=new Date(f.lastModified||Date.now());
+  const def=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  const o=await sheet("Nova lembrança",[{k:"date",label:"Data da lembrança",type:"date",value:def},{k:"desc",label:"Descrição",rows:2},{k:"text",label:"Texto romântico",rows:5}],{extra:preview(m),saveLabel:"Guardar"});
+  if(!o)continue;
+  Object.assign(m,o);await memPut(m);mems.push(m);
+ }
+ await renderGal();
+}
+function view(m){
+ const s=$("#sheet");s.replaceChildren(preview(m),el("div","date",fmt(m.date)));
+ if(m.desc)s.append(el("h3","",m.desc));
+ if(m.text){const p=el("p","",m.text);p.style.whiteSpace="pre-wrap";s.append(p)}
+ const r=el("div","row"),e=el("button","btn sm","Editar"),c=el("button","btn ghost sm","Fechar");
+ r.append(e,c);s.append(r);
+ const close=()=>{s.querySelectorAll("video").forEach(v=>v.pause());$("#ov").classList.remove("on")};
+ c.onclick=close;
+ e.onclick=async()=>{close();
+  const o=await sheet("Editar lembrança",[{k:"date",label:"Data",type:"date",value:m.date},{k:"desc",label:"Descrição",rows:2,value:m.desc},{k:"text",label:"Texto romântico",rows:5,value:m.text}],{extra:preview(m),del:1});
+  if(!o)return;
+  if(o.del){await memDel(m.id)}else{Object.assign(m,o);await memPut(m)}
+  renderGal()};
+ $("#ov").classList.add("on");
+}
+
+/* ---------- Cartas ---------- */
+let letters=[];
+function renderLt(){
+ const b=$("#letters");b.replaceChildren();
+ letters.forEach(l=>{const c=el("div","card lt");c.append(el("h3","",l.title),el("p","",l.text));
+  const e=el("button","btn ghost sm","Editar");
+  e.onclick=async()=>{const o=await sheet("Editar carta",[{k:"title",label:"Título",value:l.title,req:1},{k:"text",label:"Texto",rows:10,value:l.text}]);
+   if(o){Object.assign(l,o);await kvSet("letters",letters);renderLt()}};
+  c.append(e);b.append(c)});
+}
+
+/* ---------- Ícone / foto de capa ---------- */
+async function showIcon(){const i=(await kvGet("icon"))||"icon-512.png";const f=$("#frame");
+ if(i){f.style.backgroundImage=`url(${i})`;f.textContent=""}}
+$("#frame").onclick=()=>$("#iconIn").click();
+$("#iconIn").onchange=async e=>{const f=e.target.files[0];if(!f)return;
+ const c=document.createElement("canvas"),i=new Image(),r=new FileReader();
+ r.onload=()=>{i.onload=async()=>{const s=Math.min(i.width,i.height);c.width=c.height=512;c.getContext("2d").drawImage(i,(i.width-s)/2,(i.height-s)/2,s,s,0,0,512,512);
+  await kvSet("icon",c.toDataURL("image/jpeg",.9));showIcon()};i.src=r.result};r.readAsDataURL(f)};
+
+/* ---------- Navegação e início ---------- */
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("nav button,.sec").forEach(x=>x.classList.remove("on"));
+ b.classList.add("on");$("#"+b.dataset.s).classList.add("on");scrollTo(0,0)});
+$("#enter").onclick=()=>{$("#splash").classList.add("hide");$("#app").classList.add("on");$("#nav").style.display="flex"};
+$("#addEv").onclick=()=>editEv();
+$("#addMem").onclick=()=>{if(mems.length>=MAX)toast(`Limite de ${MAX} arquivos atingido`);else $("#fileIn").click()};
+$("#fileIn").onchange=e=>{addFiles(e.target.files);e.target.value=""};
+$("#ov").onclick=e=>{if(e.target.id==="ov"){document.querySelectorAll("#sheet video").forEach(v=>v.pause());e.target.classList.remove("on")}};
+for(let i=0;i<16;i++){const s=el("i");s.style.left=Math.random()*100+"%";s.style.animationDuration=9+Math.random()*10+"s";s.style.animationDelay=Math.random()*10+"s";$("#sp").append(s)}
+
+(async()=>{
+ try{await open()}catch(e){toast("Armazenamento indisponível neste navegador");return}
+ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+ if(!await kvGet("seeded")){for(const m of SEED_MEM)await memPut(m);await kvSet("seeded",1)}
+ events=await kvGet("events");if(!events){events=SEED_EV;await kvSet("events",events)}
+ letters=await kvGet("letters");if(!letters){letters=SEED_LT;await kvSet("letters",letters)}
+ renderTl();renderLt();await renderGal();showIcon();
+ if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+})();
+</script>
+</body>
+</html>
